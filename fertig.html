@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ergebnis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <div id="ergebnis"></div>
+    <button id="weiter" onclick="window.location.replace('index.html')">Nächste Aufgabe</button>
+  </div>
+  <script>
+  const ergebnis = document.getElementById("ergebnis");
+  const result = sessionStorage.getItem("richtig");
+  
+    if( result == "true"){
+      ergebnis.textContent = "Richtig";
+      sessionStorage.clear();
+    }else if(result == "false"){
+      ergebnis.textContent = "Falsch";
+      sessionStorage.clear();
+    }else if(result == "finish"){
+      ergebnis.textContent = "Zeit abgelaufen";
+    }
+  </script>
+</body>
+</html>

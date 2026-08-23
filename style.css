@@ -1,0 +1,172 @@
+/* ========== ALLGEMEIN ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ========== HAUPT-CONTAINER ========== */
+.quiz-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* ========== TIMER (EINFACH & FUNKTIONIERT) ========== */
+.timer-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.timer-wrapper {
+  background: #2d3436;
+  border-radius: 50px;
+  padding: 12px 30px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#timer {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#timer::before {
+  content: '⏱️';
+  font-size: 28px;
+}
+
+/* Timer-Warnung bei unter 10 Sekunden */
+#timer.warning {
+  color: #ff6b6b;
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Timer-Fortschrittsbalken */
+.timer-progress {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.timer-progress-bar {
+  height: 100%;
+  background: #4CAF50;
+  border-radius: 3px;
+  transition: width 1s linear;
+  width: 100%;
+}
+
+/* ========== RECHNUNG ========== */
+#rechnung {
+  font-size: 48px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  letter-spacing: 3px;
+}
+
+/* ========== BUTTONS ========== */
+#options-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+#möglichkeit1 {
+  background: #4CAF50;
+}
+
+#möglichkeit2 {
+  background: #2196F3;
+}
+
+#möglichkeit3 {
+  background: #FF9800;
+}
+
+#möglichkeit4 {
+  background: #E91E63;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .quiz-container {
+    padding: 20px;
+  }
+  
+  #rechnung {
+    font-size: 32px;
+  }
+  
+  #options-container {
+    grid-template-columns: 1fr;
+  }
+  
+  button {
+    font-size: 18px;
+    padding: 15px;
+  }
+  
+  #timer {
+    font-size: 24px;
+  }
+  
+  .timer-wrapper {
+    padding: 8px 20px;
+  }
+}
