@@ -8,11 +8,15 @@
 </head>
 <body>
   <div class="quiz-container">
+    <div id="scoreDiv"></div>
     <div id="ergebnis"></div>
     <div id="rightOption"></div>
     <button id="weiter" onclick="window.location.replace('index.html')">Nächste Aufgabe</button>
   </div>
   <script>
+  import{trueOption} from "./main.js";
+
+  const scoreDiv = document.getElementById("scoreDiv");
   const ergebnis = document.getElementById("ergebnis");
   const rightOption = document.getElementById("rightOption");
   const result = sessionStorage.getItem("richtig");
@@ -25,17 +29,17 @@
       let currentScore = parseInt(localStorage.getItem('score')); //take instead a string a number to update it
           currentScore += 1;
       localStorage.setItem('score', 'currentScore.toString()'); //let it become a String
-      
+      scoreDiv.innerHTML= currentScore+"🏆";
       sessionStorage.clear();
     }else if(result == "false"){
       ergebnis.textContent = "Falsch";
-      rightOption.textContent = "Right Solution "+ window.;
+      rightOption.textContent = "Right Solution "+ trueOption;
       sessionStorage.clear();
     }else if(result == "finish"){
       rightOption.textContent = "";
-      rightOption.textContent = "Right Solution "+ window.;
+      rightOption.textContent = "Right Solution "+ trueOption;
       
-      ergebnis.textContent = "Zeit abgelaufen";
+      ergebnis.textContent = "Time over";
     }
   </script>
 </body>
