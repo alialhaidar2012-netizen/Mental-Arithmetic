@@ -14,5 +14,9 @@
     <div id="options-container"></div>
   </div>
   <script src="main.js"></script>
+  <script>
+    let score = localStorage.getItem("score") || 0;
+    document.getElementById("score-anzeige").textContent = "🏆 " + score;
+  </script>
 </body>
 </html>
