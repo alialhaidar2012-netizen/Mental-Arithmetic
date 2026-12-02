@@ -19,6 +19,13 @@ function start() {
 function getNumbers() {
   zahl1 = Math.floor(Math.random() * 100);
   zahl2 = Math.floor(Math.random() * 100);
+  if{level === 'easy' && (zahl1 || zahl2) > 3}{
+   getNumbers(); 
+  }else if(level === 'medium' && (zahl1 || zahl2) (>6||<=3)){
+    getNumbers();
+  }else if(level === 'difficult' && (zahl1 || zahl2) (>10||<=6)){
+    getNumbers();
+  }
 }
 
 function getSymbol() {
