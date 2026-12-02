@@ -12,6 +12,11 @@
   <button id='easy' onclick='let level = 'easy';'>Easy</button>
   <button id='medium' onclick='let level = 'medium''>Medium</button>
   <button id='difficult' onclick= 'let level = 'difficult''>Difficult</button>
+  
   <script src="main.js"></script>
+  <script>
+    let score = localStorage.getItem("score") || 0;
+    document.getElementById("score-anzeige").textContent = "🏆 " + score;
+  </script>
 </body>
 </html>
