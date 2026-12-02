@@ -9,7 +9,6 @@
 <body>
   <div id="score-anzeige" style="position: absolute; top: 20px; right: 20px; font-size: 24px; color: white;">🏆 0</div>
   <div class="quiz-container">
-    <div id="scoreDiv"></div>
     <div id="ergebnis"></div>
     <div id="rightOption"></div>
     <button id="weiter" onclick="window.location.replace('index.html')">Nächste Aufgabe</button>
@@ -17,7 +16,7 @@
   <script>
   import{trueOption} from "./main.js";
 
-  const scoreDiv = document.getElementById("scoreDiv");
+  const scoreDiv = document.getElementById("score-anzeige");
   const ergebnis = document.getElementById("ergebnis");
   const rightOption = document.getElementById("rightOption");
   const result = sessionStorage.getItem("richtig");
