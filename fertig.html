@@ -28,8 +28,7 @@
       if(!('score' in localStorage)) localStorage.setItem("score", "0");
       let currentScore = parseInt(localStorage.getItem('score')); //take instead a string a number to update it
           currentScore += 1;
-      localStorage.setItem('score', 'currentScore.toString()'); //let it become a String
-      scoreDiv.innerHTML= currentScore+"🏆";
+      localStorage.setItem('score', currentScore.toString()); //let it become a String
       sessionStorage.clear();
     }else if(result == "false"){
       ergebnis.textContent = "Falsch";
@@ -41,6 +40,11 @@
       
       ergebnis.textContent = "Time over";
     }
+    <script>
+  let score = localStorage.getItem("score") || 0;
+  document.getElementById("score-anzeige").textContent = "🏆 " + score;
+</script>
+  
   </script>
 </body>
 </html>
