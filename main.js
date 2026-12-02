@@ -61,7 +61,7 @@ function getTrueOption() {
     getNumbers();
     getTrueOption();
     return;
-}  else if ((symbol == "X") && (zahl1 > 12 || zahl2 > 12)){
+}  else if ((symbol == "X") && (zahl1 > 10 || zahl2 > 10)){
     getNumbers();
     getTrueOption();
     return;
