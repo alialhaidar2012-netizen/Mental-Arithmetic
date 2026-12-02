@@ -1,7 +1,7 @@
 let zahl1 = "";
 let zahl2 = "";
 let symbol = "";
-let trueOption = "";
+export let trueOption = "";
 const möglichkeiten = [];
 let timerStarted = false;
 const timer = document.getElementById("timer");
