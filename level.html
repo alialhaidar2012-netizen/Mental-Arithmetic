@@ -9,9 +9,9 @@
 <body>
   <div id="score-anzeige" style="position: absolute; top: 20px; right: 20px; font-size: 24px; color: white;">🏆 0</div>
   
-  <button id='easy' onclick='sessionStorage.setItem("level", "easy");'>Easy</button>
-  <button id='medium' onclick='sessionStorage.setItem("level", "medium");'>Medium</button>
-  <button id='difficult' onclick= 'sessionStorage.setItem("level", "difficult");'>Difficult</button>
+  <button id='easy' onclick="sessionStorage.setItem("level", "easy"); window.location.replace("index.html");">Easy</button>
+  <button id='medium' onclick='sessionStorage.setItem("level", "medium");  window.location.replace("index.html");'>Medium</button>
+  <button id='difficult' onclick= 'sessionStorage.setItem("level", "difficult");  window.location.replace("index.html");'>Difficult</button>
   
   <script src="main.js"></script>
   <script>
