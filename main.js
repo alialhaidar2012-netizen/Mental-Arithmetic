@@ -61,7 +61,8 @@ function getTrueOption() {
     getNumbers();
     getTrueOption();
     return;
-      
+  }
+  
   if (symbol == "+") {
     trueOption = zahl1 + zahl2;
   } else if (symbol == "-") {
