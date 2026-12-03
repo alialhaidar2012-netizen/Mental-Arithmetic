@@ -8,25 +8,14 @@ const timer = document.getElementById("timer");
 const level = sessionStorage.getItem("level");
 
 function start() {
-  getNumbers();
   getSymbol();
+  getNumbers();
   getTrueOption();
   getFalseOptions();
   shuffleOptions(möglichkeiten);
   getButtons();
   startTimer();
 }
-
-function getNumbers() {
- do{ zahl1 = Math.floor(Math.random() * 100);
-     zahl2 = Math.floor(Math.random() * 100);
-   }while(
-    (level === 'easy' && (zahl1 > 3 || zahl2 > 3)) ||
-    (level === 'medium' && (zahl1 > 6 || zahl2 > 6 || zahl1 <= 3 || zahl2 <= 3)) ||
-    (level === 'difficult' && (zahl1 > 10 || zahl2 > 10 || zahl1 <= 6 || zahl2 <= 6))
-  )   
-}
-
 function getSymbol() {
   let possibility = Math.floor(Math.random() * 10) + 1;
   if (possibility <= 3) {
@@ -38,6 +27,26 @@ function getSymbol() {
   } else if (possibility <= 10) {
     symbol = ":";
   }
+}
+
+function getNumbers() {
+ do{ zahl1 = Math.floor(Math.random() * 100);
+     zahl2 = Math.floor(Math.random() * 100);
+   }while(
+    (level === 'easy' &&
+     (((symbol="X" || symbol=":") && (zahl1 > 3 || zahl2 > 3)) ||
+     ((symbol="+" || symbol="-") && (zahl1 > 35 || zahl2 > 35)))
+     
+      ) ||
+    (level === 'medium' && 
+     (((symbol="X" || symbol=":") && (zahl1 > 6 || zahl2 > 6 || zahl1 <= 3 || zahl2 <= 3)) ||
+     ((symbol="+" || symbol="-") && (zahl1 > 65 || zahl2 > 65 || zahl1 <= 35 || zahl2 <= 35)))
+    ) ||
+    (level === 'difficult' && 
+     (((symbol="X" || symbol=":") && (zahl1 > 10 || zahl2 > 10 || zahl1 <= 6 || zahl2 <= 6)) ||
+     ((symbol="+" || symbol="-") && (zahl1 > 100 || zahl2 > 100 || zahl1 <= 65 || zahl2 <= 65)))
+    )
+  )   
 }
 
 function shuffleOptions(möglichkeiten) {
