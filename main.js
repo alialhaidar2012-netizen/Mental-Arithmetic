@@ -76,7 +76,6 @@ function getTrueOption() {
   }
   möglichkeiten.length = 0;
   möglichkeiten.push(trueOption);
-  }
   
   const rechnung = document.getElementById("rechnung");
   rechnung.textContent = `${zahl1} ${symbol} ${zahl2}`;
