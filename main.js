@@ -5,7 +5,7 @@ export let trueOption = "";
 const möglichkeiten = [];
 let timerStarted = false;
 const timer = document.getElementById("timer");
-const level = sessionStorage.geItem("level");
+const level = sessionStorage.getItem("level");
 
 function start() {
   getNumbers();
@@ -49,6 +49,19 @@ function shuffleOptions(möglichkeiten) {
 }
 
 function getTrueOption() {
+  if ((symbol == "-" || symbol == ":") && zahl1 < zahl2) {
+    getNumbers();
+    getTrueOption();
+    return;
+}  else if ((symbol == "X") && (zahl1 > 10 || zahl2 > 10)){
+    getNumbers();
+    getTrueOption();
+    return;
+  } else if (symbol == ":" && zahl2 == 0) {
+    getNumbers();
+    getTrueOption();
+    return;
+      
   if (symbol == "+") {
     trueOption = zahl1 + zahl2;
   } else if (symbol == "-") {
@@ -62,19 +75,6 @@ function getTrueOption() {
   }
   möglichkeiten.length = 0;
   möglichkeiten.push(trueOption);
-
-  if ((symbol == "-" || symbol == ":") && zahl1 < zahl2) {
-    getNumbers();
-    getTrueOption();
-    return;
-}  else if ((symbol == "X") && (zahl1 > 10 || zahl2 > 10)){
-    getNumbers();
-    getTrueOption();
-    return;
-  } else if (symbol == ":" && zahl2 == 0) {
-    getNumbers();
-    getTrueOption();
-    return;
   }
   
   const rechnung = document.getElementById("rechnung");
@@ -113,7 +113,7 @@ function getButtons() {
 }
 
 function checkRight(ausgewählteOption) {
-  sessionStorage.clear();
+  sessionStorage.setItem("trueOption", trueOption.toString);
   if (ausgewählteOption == trueOption) {
     sessionStorage.setItem("richtig", "true");
     window.location.replace("fertig.html");
