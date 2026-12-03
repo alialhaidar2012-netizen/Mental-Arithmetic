@@ -17,6 +17,8 @@
   <script>
     let score = localStorage.getItem("score") || 0;
     document.getElementById("score-anzeige").textContent = "🏆 " + score;
+
+    if(!level in sessionStorage) window.location.replace("./level.html");
   </script>
 </body>
 </html>
