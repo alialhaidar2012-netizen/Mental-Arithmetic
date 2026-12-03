@@ -34,17 +34,17 @@ function getNumbers() {
      zahl2 = Math.floor(Math.random() * 100);
    }while(
     (level === 'easy' &&
-     (((symbol="X" || symbol=":") && (zahl1 > 3 || zahl2 > 3)) ||
-     ((symbol="+" || symbol="-") && (zahl1 > 35 || zahl2 > 35)))
+     (((symbol == "X" || symbol == ":") && (zahl1 > 3 || zahl2 > 3)) ||
+     ((symbol == "+" || symbol == "-") && (zahl1 > 35 || zahl2 > 35)))
      
       ) ||
     (level === 'medium' && 
-     (((symbol="X" || symbol=":") && (zahl1 > 6 || zahl2 > 6 || zahl1 <= 3 || zahl2 <= 3)) ||
-     ((symbol="+" || symbol="-") && (zahl1 > 65 || zahl2 > 65 || zahl1 <= 35 || zahl2 <= 35)))
+     (((symbol == "X" || symbol == ":") && (zahl1 > 6 || zahl2 > 6 || zahl1 <= 3 || zahl2 <= 3)) ||
+     ((symbol == "+" || symbol == "-") && (zahl1 > 65 || zahl2 > 65 || zahl1 <= 35 || zahl2 <= 35)))
     ) ||
     (level === 'difficult' && 
-     (((symbol="X" || symbol=":") && (zahl1 > 10 || zahl2 > 10 || zahl1 <= 6 || zahl2 <= 6)) ||
-     ((symbol="+" || symbol="-") && (zahl1 > 100 || zahl2 > 100 || zahl1 <= 65 || zahl2 <= 65)))
+     (((symbol == "X" || symbol == ":") && (zahl1 > 10 || zahl2 > 10 || zahl1 <= 6 || zahl2 <= 6)) ||
+     ((symbol == "+" || symbol == "-") && (zahl1 > 100 || zahl2 > 100 || zahl1 <= 65 || zahl2 <= 65)))
     )
   )   
 }
