@@ -5,6 +5,7 @@ export let trueOption = "";
 const möglichkeiten = [];
 let timerStarted = false;
 const timer = document.getElementById("timer");
+const level = sessionStorage.geItem("level");
 
 function start() {
   getNumbers();
@@ -17,15 +18,13 @@ function start() {
 }
 
 function getNumbers() {
-  zahl1 = Math.floor(Math.random() * 100);
-  zahl2 = Math.floor(Math.random() * 100);
-  if{level === 'easy' && (zahl1 || zahl2) > 3}{
-   getNumbers(); 
-  }else if(level === 'medium' && (zahl1 || zahl2) (>6||<=3)){
-    getNumbers();
-  }else if(level === 'difficult' && (zahl1 || zahl2) (>10||<=6)){
-    getNumbers();
-  }
+ do{ zahl1 = Math.floor(Math.random() * 100);
+     zahl2 = Math.floor(Math.random() * 100);
+   }while(
+    (level === 'easy' && (zahl1 > 3 || zahl2 > 3)) ||
+    (level === 'medium' && (zahl1 > 6 || zahl2 > 6 || zahl1 <= 3 || zahl2 <= 3)) ||
+    (level === 'difficult' && (zahl1 > 10 || zahl2 > 10 || zahl1 <= 6 || zahl2 <= 6))
+  )   
 }
 
 function getSymbol() {
