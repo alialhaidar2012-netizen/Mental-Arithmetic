@@ -1,7 +1,7 @@
 let zahl1 = "";
 let zahl2 = "";
 let symbol = "";
-export let trueOption = "";
+let trueOption = "";
 const möglichkeiten = [];
 let timerStarted = false;
 const timer = document.getElementById("timer");
@@ -114,7 +114,7 @@ function getButtons() {
 }
 
 function checkRight(ausgewählteOption) {
-  sessionStorage.setItem("trueOption", trueOption.toString);
+  sessionStorage.setItem("trueOption", trueOption.toString());
   if (ausgewählteOption == trueOption) {
     sessionStorage.setItem("richtig", "true");
     window.location.replace("fertig.html");
