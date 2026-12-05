@@ -1,17 +1,23 @@
-ATok - Mini TikTok Clone
+Mental-Arithmetic
 
-ATok is a lightweight, web-based short-video platform inspired by TikTok. The application is built using vanilla JavaScript, HTML, and CSS, and is powered by a Firebase backend. It allows users to create accounts, upload short videos, and consume a dynamic feed that adapts to their viewing preferences.
+Mental-Arithmetic is an interactive web-based educational game designed to help elementary school students practice and improve their mental arithmetic skills. The application provides a fast-paced environment where users must solve randomly generated math problems across different difficulty levels.
 
 Features
 
-The application includes a secure user authentication system using Firebase Authentication, allowing users to register and log in with an email and password. Users can record videos directly via their device's camera or select existing videos from their gallery. The videos are stored efficiently in Firebase Cloud Storage, while the associated metadata, such as the video URL, creator username, and category tags, are stored in Firestore.
+The application dynamically generates math problems using the four basic arithmetic operations: addition, subtraction, multiplication, and division. Each problem is presented with four multiple-choice options, consisting of one correct answer and three plausible distractors. The user must select the correct answer before the 45-second timer runs out.
 
-A core feature of the platform is the custom recommendation algorithm. This algorithm uses a weighted random selection model to determine which video category to display next. All possible category combinations, such as "fashion.men.shirts", are assigned a base weight. When a user interacts with a video by liking or disliking it, the weight of that specific category combination is adjusted accordingly. Weights for liked categories increase, while weights for disliked categories decrease. The algorithm uses these weights to calculate a random selection, making preferred categories more likely to appear in the user's feed. All weight adjustments are persisted in Firestore, ensuring that the algorithm remembers user preferences across different sessions.
+To ensure a suitable learning curve, the application features three difficulty levels: easy, medium, and difficult. The concept for the difficulty scaling was developed independently. The algorithm dynamically adjusts the range of the randomly generated numbers based on the selected level. For instance, in the easy level, multiplication and division problems are restricted to numbers up to 3, while addition and subtraction use numbers up to 35. This prevents students from being overwhelmed by large numbers during the early stages of learning. AI assistance was only used to verify the syntax of the complex conditional logic, ensuring that the intended restrictions were correctly implemented.
 
-The frontend is built as a single-page application with a mobile-first design. The feed is dynamically generated, fetching and displaying the most recent videos that match the algorithm's current category selection.
+A significant portion of the application's logic is dedicated to generating the wrong answer options. For division problems, the distractors are also formatted with remainders to ensure consistency with the correct answer, preventing users from guessing the answer based on the format alone.
+
+The game includes a live countdown timer. If the timer reaches zero before an answer is selected, the game automatically redirects the user to a results page. The results of each session, including the correct answer and whether the user was right or wrong, are handled using the browser's sessionStorage.
+
+Technical Challenges and Solutions
+
+A notable technical challenge in this project was the use of sessionStorage to pass data between different HTML pages. Since sessionStorage can only store data as strings, all numerical values and boolean states had to be explicitly converted using methods like .toString() before being saved. When retrieving the data on the results page, it was necessary to handle these values as strings and compare them accordingly. This required careful data management to ensure that the transition between the game page and the results page was seamless and error-free.
 
 Development Notes and Credits
 
-This project was developed with the assistance of AI tools, which were used as a learning companion and a debugging partner. The AI provided support in explaining complex programming concepts, such as recursion and variable scope, and assisted in identifying syntax errors and structural issues in the code. It also helped in reviewing the codebase to improve performance and readability.
+This project was developed with the assistance of AI tools, which were used as a learning companion and a debugging partner. The AI provided support in explaining technical concepts, such as the limitations of sessionStorage, and assisted in identifying syntax errors. It also helped in reviewing the overall code structure to ensure a smooth user experience.
 
-The core architecture of the application, the design of the recommendation algorithm, and the final implementation of all features were designed and executed by the project author. Using modern development tools like AI assistants is a conscious choice to accelerate the learning process and build more robust software. This project reflects a commitment to transparency, continuous learning, and the effective use of available technology.
+The core idea of the game, the architecture of the difficulty scaling, and the logic for generating the mathematical problems and distractors were designed and implemented by the project author. This project reflects a commitment to creating engaging educational tools while continuously improving software development skills.
