@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="score-anzeige" style="position: absolute; top: 20px; right: 20px; font-size: 24px; color: white;">🏆 0</div>
-  <div id = "timer"></div>
+  <div id="score-anzeige">🏆 0</div>
+  
   <div class="quiz-container">
+    <div id="timer"></div>
     <div id="rechnung"></div>
     <div id="options-container"></div>
   </div>
+  
   <script src="main.js"></script>
   <script>
     let score = localStorage.getItem("score") || 0;
