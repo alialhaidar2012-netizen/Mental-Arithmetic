@@ -21,3 +21,4 @@ Development Notes and Credits
 This project was developed with the assistance of AI tools, which were used as a learning companion and a debugging partner. The AI provided support in explaining technical concepts, such as the limitations of sessionStorage, and assisted in identifying syntax errors. It also helped in reviewing the overall code structure to ensure a smooth user experience.
 
 The core idea of the game, the architecture of the difficulty scaling, and the logic for generating the mathematical problems and distractors were designed and implemented by the project author. This project reflects a commitment to creating engaging educational tools while continuously improving software development skills.
+The AI was also used to generate the visual styling and CSS for the application, helping to create a polished and engaging user interface.
