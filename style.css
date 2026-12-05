@@ -1,3 +1,6 @@
+/* =========================================
+   GRUNDGERÜST & HINTERGRUND
+   ========================================= */
 * {
   margin: 0;
   padding: 0;
@@ -12,47 +15,63 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  color: #333;
 }
 
+/* Score-Anzeige oben rechts */
+#score-anzeige {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px 20px;
+  border-radius: 30px;
+  z-index: 10;
+}
+
+/* =========================================
+   DER WEISSE KASTEN
+   ========================================= */
 .quiz-container {
   background: white;
   border-radius: 20px;
   padding: 40px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   text-align: center;
-  max-width: 500px;
+  max-width: 600px; /* Etwas breiter für den Timer */
   width: 100%;
-}
-
-.timer-header {
+  position: relative;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 10px;
+  flex-direction: column;
+  gap: 20px; /* Abstand zwischen den Elementen im Kasten */
 }
 
-.timer-wrapper {
-  background: #2d3436;
-  border-radius: 50px;
-  padding: 12px 30px;
-  display: inline-block;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
+/* =========================================
+   TIMER (Jetzt oben in der Mitte)
+   ========================================= */
 #timer {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: bold;
   color: #fff;
+  background: #2d3436;
+  padding: 15px 40px;
+  border-radius: 50px;
+  display: inline-block;
+  margin: 0 auto 10px auto; /* Zentriert den Timer */
   font-family: 'Courier New', monospace;
   letter-spacing: 3px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  align-self: center;
 }
 
 #timer::before {
   content: '⏱️';
   font-size: 28px;
+  vertical-align: middle;
+  margin-right: 10px;
 }
 
 #timer.warning {
@@ -62,43 +81,30 @@ body {
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+  50% { transform: scale(1.05); }
 }
 
-.timer-progress {
-  width: 100%;
-  height: 6px;
-  background: #e0e0e0;
-  border-radius: 3px;
-  margin-bottom: 25px;
-  overflow: hidden;
-}
-
-.timer-progress-bar {
-  height: 100%;
-  background: #4CAF50;
-  border-radius: 3px;
-  transition: width 1s linear;
-  width: 100%;
-}
-
+/* =========================================
+   RECHNUNG (Die Aufgabe)
+   ========================================= */
 #rechnung {
   font-size: 48px;
   font-weight: bold;
   color: #333;
-  margin-bottom: 40px;
   padding: 20px;
   background: #f8f9fa;
   border-radius: 15px;
   letter-spacing: 3px;
+  border: 2px solid #e0e0e0;
 }
 
-/* ========== BUTTONS ========== */
+/* =========================================
+   BUTTONS (Allgemein & Antwortmöglichkeiten)
+   ========================================= */
 #options-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
-  margin-top: 20px;
 }
 
 button {
@@ -112,42 +118,100 @@ button {
   color: white;
 }
 
-#möglichkeit1 {
-  background: #4CAF50;
-}
-
-#möglichkeit2 {
-  background: #2196F3;
-}
-
-#möglichkeit3 {
-  background: #FF9800;
-}
-
-#möglichkeit4 {
-  background: #E91E63;
-}
-
 button:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0.9;
 }
 
 button:active {
   transform: translateY(0);
 }
 
+/* Spezifische Antwort-Farben */
+#möglichkeit1 { background: #4CAF50; } /* Grün */
+#möglichkeit2 { background: #2196F3; } /* Blau */
+#möglichkeit3 { background: #FF9800; } /* Orange */
+#möglichkeit4 { background: #E91E63; } /* Pink */
+
+/* =========================================
+   LEVEL BUTTONS (Für level.html)
+   ========================================= */
+#easy, #medium, #difficult {
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+  display: block;
+  font-size: 24px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+#easy {
+  background: #4CAF50; /* Grün */
+}
+
+#medium {
+  background: #FFC107; /* Gelb */
+  color: #333; /* Dunklere Schrift für Kontrast auf Gelb */
+}
+
+#difficult {
+  background: #F44336; /* Rot */
+}
+
+/* =========================================
+   ERGEBNIS SEITE (fertig.html)
+   ========================================= */
+#ergebnis {
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Hervorhebung der richtigen Lösung */
+#rightOption {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1565C0;
+  background: #E3F2FD;
+  border: 2px dashed #64B5F6;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+  word-wrap: break-word; /* Damit lange Text nicht überlaufen */
+}
+
+/* Der "Nächste Aufgabe" Button */
+#weiter {
+  background: #03A9F4; /* Hellblau */
+  color: white;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+  display: block;
+}
+
+#weiter:hover {
+  background: #0288D1;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Für Handys)
+   ========================================= */
 @media (max-width: 600px) {
   .quiz-container {
     padding: 20px;
+    gap: 15px;
   }
   
   #rechnung {
     font-size: 32px;
+    padding: 15px;
   }
   
   #options-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* Buttons untereinander auf dem Handy */
   }
   
   button {
@@ -156,10 +220,23 @@ button:active {
   }
   
   #timer {
-    font-size: 24px;
+    font-size: 26px;
+    padding: 10px 25px;
   }
   
-  .timer-wrapper {
-    padding: 8px 20px;
+  #ergebnis {
+    font-size: 30px;
+  }
+  
+  #rightOption {
+    font-size: 20px;
+    padding: 15px;
+  }
+  
+  #score-anzeige {
+    font-size: 18px;
+    padding: 8px 15px;
+    top: 10px;
+    right: 10px;
   }
 }
